@@ -1,0 +1,51 @@
+# Conda environment for the lognormal-diffusion DSM weighting experiments.
+#
+#   conda env create -f environment-lognormal.yml
+#   conda activate lognormal-diffusion
+#   python env_check.py            # verifies GPU, the reduction, and Inception
+#
+# Scope: covers lognormal_common.py, lognormal_swissroll.py, lognormal_mnist.py and
+# lognormal_cifar.py only. It deliberately shares nothing with the MuJoCo/RL image
+# in .devcontainer -- none of gym, mujoco-py, ogbench, robotics-toolbox or
+# google-cloud-cli is used by this work.
+#
+# Python 3.11: supported by every PyTorch release from 2.0 onward and by the whole
+# scientific stack below. 3.12+ works with torch >= 2.4 if you prefer it; 3.8 (what
+# the old image pins) is end-of-life and unsupported by recent torch.
+#
+# CUDA build: the pip index below selects the PyTorch CUDA build. Pick the one your
+# driver supports and edit the --extra-index-url accordingly:
+#     cu118  driver >= 450.80.02      https://download.pytorch.org/whl/cu118
+#     cu121  driver >= 530            https://download.pytorch.org/whl/cu121
+#     cu124  driver >= 550            https://download.pytorch.org/whl/cu124
+#     cu128  driver >= 570  (Blackwell / RTX 50xx, H200)
+#     cpu                             https://download.pytorch.org/whl/cpu
+# `nvidia-smi` reports your driver version. PyTorch wheels bundle their own CUDA
+# runtime, so no system CUDA toolkit is required.
+#
+# PyTorch comes from pip rather than conda on purpose: the pytorch conda channel is
+# no longer maintained and the pip wheels are the supported path.
+#
+# Versions are floors, not exact pins, so the solver can pick current builds. To
+# freeze an exact environment after it works, run:
+#     conda env export --no-builds > environment-lognormal.lock.yml
+
+name: lognormal-diffusion
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11.*
+  - pip>=24.0
+  - numpy>=1.24,<3.0
+  - scipy>=1.10          # pytorch-fid uses scipy.linalg.sqrtm for the FID covariance
+  - matplotlib-base>=3.7 # -base: no Qt/GUI needed, the scripts use the Agg backend
+  - tqdm>=4.65
+  - pillow>=10.0         # required by torchvision
+
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch>=2.1
+      - torchvision>=0.16  # only for the InceptionV3 architecture pytorch-fid uses
+      - pytorch-fid>=0.3.0 # TF-ported InceptionV3 weights, published-comparable FID
