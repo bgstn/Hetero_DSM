@@ -1,7 +1,7 @@
 # Heteroscedasticity of Denoising Score Matching with Generalised Smooth Noise
 
 Code for the paper *Heteroscedasticity of Denoising Score Matching with Generalised Smooth Noise*
-(TMLR, 2026). [Paper link]
+(TMLR, 2026). [Paper link](https://openreview.net/forum?id=3de2sMosyY)
 
 ## Setup
 
