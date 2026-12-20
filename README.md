@@ -66,6 +66,17 @@ python lognormal_cifar.py --weights approx_xt --batch-size-grid 128 --lr-grid 2e
 
 Add `--resume <outdir>/ckpt_<tag>.pt` to continue an interrupted run.
 
+## Higher Order DSM
+
+```bash
+# Second order DSM experiment sweep
+python gmm_second_order.py --iters 250000 --seeds 0 1 2 \
+  --batch-size 32 128 512 --lr 1e-3 2e-4 5e-5
+
+# Parameter variance of the B-spline estimator
+python gmm_second_order_variance.py --n-grid 1000 10000 100000 --reps 200
+```
+
 ## Citation
 
 ```bibtex
